@@ -8,11 +8,12 @@ A static, dependency-free clinical reference toolkit for Emergency Medicine (cal
 
 ## Tests
 
-No test runner — two standalone scripts, run from the repo root:
+No test runner — three standalone scripts, run from the repo root (CI runs them on every push via `.github/workflows/tests.yml`):
 
 ```bash
 python3 tests/smoke-test.py              # structural checks on index.html
 node tests/abg-oxygenation-test.js       # ABG calculator regression tests
+node tests/infusions-test.js             # infusion calculator numeric-safety tests
 ```
 
 - `smoke-test.py` checks that every `<script src>` in `index.html` exists, every `onclick="openX()"` resolves to a `function openX(` somewhere in `js/`, and there are no duplicate `id`s in `index.html`. Run it after adding, renaming or wiring up any module.
