@@ -1,4 +1,5 @@
 const assert = require("node:assert/strict");
+const vm = require("node:vm");
 
 // Decimal/exponent parser uses integers exclusively; no production arithmetic.
 function decimal(text) {
@@ -30,4 +31,15 @@ function assertRawGap(raw, reference, inputs) {
     const [a, b] = binary(allowance);
     assert.ok((n < 0n ? -n : n) * b <= a * d, `Raw gap exceeds engineering error allowance: ${raw}`);
 }
-module.exports = { decimal, equal, gap, assertRawGap };
+function observeRawGap(context) {
+    context.rawGaps = [];
+    // Observe the Number passed to the existing formatter without altering it.
+    // Exactly one call at precision 1 is required by the caller for valid results.
+    vm.runInContext(`const originalToFixed = Number.prototype.toFixed;
+        Number.prototype.toFixed = function(digits) {
+            if (digits === 1) rawGaps.push(this.valueOf());
+            return originalToFixed.call(this, digits);
+        };`, context);
+    return context.rawGaps;
+}
+module.exports = { decimal, equal, gap, assertRawGap, observeRawGap };
