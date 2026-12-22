@@ -74,12 +74,14 @@ try {
     }
     set({ ...baseline, abgPH: "7.33", abgHCO3: "21.9", abgPCO2: "42.85" });
     calculate();
-    assert(get("abgCompensation").textContent.startsWith("Additional respiratory acidosis."), "Preserve raw floating-point classification");
+    // #9 policy: entered decimals are compared with exact inclusive bounds, so
+    // 42.85 at HCO₃⁻ 21.9 sits on the upper bound and is appropriate.
+    assert(get("abgCompensation").textContent === "Appropriate respiratory compensation. Expected PaCO₂ interval 38.85–42.85 mmHg (inclusive)", "Exact decimal upper bound must be inclusive");
     const interval = /interval ([\d.e+-]+)–([\d.e+-]+) mmHg/.exec(get("abgCompensation").textContent);
-    assert(interval && Number(interval[2]) < 42.85, "Displayed bound must explain raw classification");
+    assert(interval && interval[1] === "38.85" && interval[2] === "42.85", "Displayed bounds must be the exact decimal bounds");
     for (const bound of [interval[1], interval[2]]) {
         get("abgPCO2").value = bound; dispatch("abgPCO2", "change"); cleared(); calculate();
-        assert(get("abgCompensation").textContent.startsWith("Appropriate respiratory compensation."), "Raw displayed endpoints must remain inclusive");
+        assert(get("abgCompensation").textContent.startsWith("Appropriate respiratory compensation."), "Displayed endpoints must remain inclusive");
         winterCases++;
     }
     get("resetABG").click(); cleared();
