@@ -7,12 +7,11 @@ const source = fs.readFileSync(
     path.join(__dirname, "..", "js", "calculators", "infusions.js"), "utf8"
 );
 
-// Legacy display assertions preserve current formatting, NOT clinical acceptability.
-// UNRESOLVED: 0.075 mL/hr displays as 0.07; see infusions-verification-test.js
-// for independent mathematics and explicit known-defect evidence.
+// Display assertions follow the reviewed six-significant-digit formatter from
+// #6 (see infusion-precision-test.js); they are NOT clinical approval.
 for (const [doseType, expectedRate] of [
-    ["mcgkgmin", "5.25 mL/hr"], ["mcgmin", "0.07 mL/hr"],
-    ["mgkgmin", "5250.00 mL/hr"], ["mgmin", "75.00 mL/hr"]
+    ["mcgkgmin", "5.25 mL/hr"], ["mcgmin", "0.075 mL/hr"],
+    ["mgkgmin", "5250 mL/hr"], ["mgmin", "75 mL/hr"]
 ]) {
     const inputs = {
         infusionWeight: "70", infusionDose: "0.1",
@@ -32,7 +31,7 @@ for (const [doseType, expectedRate] of [
     vm.runInContext(source, context);
 
     function assertValidResult() {
-        assert.equal(elements.get("infusionConcentration").textContent, "0.080 mg/mL");
+        assert.equal(elements.get("infusionConcentration").textContent, "0.08 mg/mL");
         assert.equal(elements.get("infusionRate").textContent, expectedRate);
     }
 
@@ -124,9 +123,9 @@ for (const [doseType, expectedRate] of [
     });
     context.calculateInfusion(modal);
     assert.equal(alerts.length, 0);
-    assert.equal(elements.get("infusionConcentration").textContent, "1e-4 mg/mL");
+    assert.equal(elements.get("infusionConcentration").textContent, "0.0001 mg/mL");
     assert.equal(elements.get("infusionRate").textContent,
-        doseType.startsWith("mcg") ? "600.00 mL/hr" : "600000.00 mL/hr");
+        doseType.startsWith("mcg") ? "600 mL/hr" : "600000 mL/hr");
 
     setInputs({
         infusionDose: 0.01, infusionWeight: 1,
@@ -134,9 +133,9 @@ for (const [doseType, expectedRate] of [
     });
     context.calculateInfusion(modal);
     assert.equal(alerts.length, 0);
-    assert.equal(elements.get("infusionConcentration").textContent, "1000.000 mg/mL");
+    assert.equal(elements.get("infusionConcentration").textContent, "1000 mg/mL");
     assert.equal(elements.get("infusionRate").textContent,
-        doseType.startsWith("mcg") ? "6e-7 mL/hr" : "6e-4 mL/hr");
+        doseType.startsWith("mcg") ? "6 × 10⁻⁷ mL/hr" : "0.0006 mL/hr");
 
     // With accepted input minima and finite concentration, the smallest
     // required dose / largest concentration remains nonzero (about 5.6e-319).
@@ -148,26 +147,14 @@ for (const [doseType, expectedRate] of [
     context.calculateInfusion(modal);
     assert.equal(alerts.length, 0);
     const tinyRate = elements.get("infusionRate").textContent;
-    assert.match(tinyRate, /e-\d+ mL\/hr$/);
-    assert.ok(Number.parseFloat(tinyRate) > 0);
-    assert.ok(Number.parseFloat(tinyRate) < 1e-300);
+    const tinyMatch = /^([\d.]+) × 10⁻([⁰¹²³⁴⁵⁶⁷⁸⁹]+) mL\/hr$/.exec(tinyRate);
+    assert.ok(tinyMatch, tinyRate);
+    const tinyExponent = Number(Array.from(tinyMatch[2], d => "⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(d)).join(""));
+    assert.ok(Number(tinyMatch[1]) > 0);
+    assert.ok(tinyExponent > 300);
 
-    // UNRESOLVED rounding defects: 0.005 and 0.0005 display 100% too high.
-    // These snapshots must not be interpreted as medication-safety approval.
-    for (const [value, decimals, expected] of [
-        [0.004999999999999999, 2, "5e-3"],
-        [0.005, 2, "0.01"],
-        [0.005000000000000001, 2, "0.01"],
-        [0.0004999999999999999, 3, "5e-4"],
-        [0.0005, 3, "0.001"],
-        [0.0005000000000000001, 3, "0.001"],
-        [0.0001234, 3, "1.234e-4"],
-        [0.000123456789, 3, "1.23457e-4"],
-        [Number.MIN_VALUE, 2, "4.94066e-324"],
-        [Number.MIN_VALUE, 3, "4.94066e-324"]
-    ]) {
-        assert.equal(context.formatInfusionValue(value, decimals), expected);
-    }
+    // Formatter edge cases (including the former 0.005 / 0.0005 rounding defects)
+    // are covered by infusion-precision-test.js since #6.
 
     context.resetInfusions(modal);
     for (const id of Object.keys(inputs)) assert.equal(elements.get(id).value, "");

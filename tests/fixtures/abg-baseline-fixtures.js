@@ -15,7 +15,7 @@
             { id: "E5", inputs: ["7.33", "42", "21.8", "80", "140", "100"], gap: "18.2", primary: mixedAcid, compensation: "Appropriate respiratory compensation. Expected PaCO₂ interval 38.7–42.7 mmHg (inclusive)", pending: "D03: primary/compensation ambiguity" },
             { id: "E6", inputs: ["7.40", "80", "12", "80", "140", "105"], gap: "23.0", primary: reference, compensation: none, pending: "D08,D09: inconsistent inputs accepted; not an approved diagnosis" },
             { id: "E7", inputs: ["7.29", "32.63", "15.1", "80", "140", "110"], gap: "14.9", primary: "Metabolic acidosis", compensation: "Appropriate respiratory compensation. Expected PaCO₂ interval 28.65–32.65 mmHg (inclusive)", pending: "D15: presentation review remains pending" },
-            { id: "E8", inputs: ["7.33", "42.85", "21.9", "80", "140", "105"], gap: "13.1", primary: mixedAcid, compensation: "Additional respiratory acidosis. Expected PaCO₂ interval 38.849999999999994–42.849999999999994 mmHg (inclusive)", pending: "D15,D16: readability and binary-decimal boundary semantics" },
+            { id: "E8", inputs: ["7.33", "42.85", "21.9", "80", "140", "105"], gap: "13.1", primary: mixedAcid, compensation: "Appropriate respiratory compensation. Expected PaCO₂ interval 38.85–42.85 mmHg (inclusive)", pending: "D15: readability (D16 binary-decimal boundary semantics settled by #9: exact inclusive decimal bounds)" },
             { id: "E9", inputs: ["7.30", "30", "15", "", "140", "110"], alert: "Please enter a valid PaO₂.", pending: "D13: PaO₂ remains mandatory" }
         ],
         // Independent precomputed rational mathematical endpoints; source arithmetic
