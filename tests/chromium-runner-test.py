@@ -35,7 +35,7 @@ class FailureTests(unittest.TestCase):
             with self.subTest(kind=kind), self.assertRaises((ValueError, TypeError)):
                 runner.validate({"status": "PASS"}, kind, 390)
         with self.assertRaises(ValueError):
-            runner.validate({"status": "PASS", "viewport": [500, 900], "transitions": 12, "winterCases": 7}, "safety", 390)
+            runner.validate({"status": "PASS", "viewport": [500, 900], "transitions": 14, "winterCases": 7}, "safety", 390)
         checks = [{"width": width, "theme": theme, "cycles": 10, "remainingListeners": 0} for width in (390, 1280) for theme in ("light", "dark")]
         checks[-1]["remainingListeners"] = 1
         with self.assertRaises(ValueError): runner.validate({"checks": checks}, "lifecycle")

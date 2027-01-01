@@ -35,7 +35,7 @@ function openABGCalculator() {
 
                 <div class="abg-body">
 
-                    <p>Use pH, PaCO₂, actual HCO₃⁻ and PaO₂ from the same arterial blood gas report.</p>
+                    <p class="abg-help">Use pH, PaCO₂, actual HCO₃⁻ and PaO₂ from the same arterial blood gas report.</p>
                     <div class="abg-grid">
 
                         <div class="abg-field">
@@ -97,7 +97,7 @@ function openABGCalculator() {
 
                     </div>
 
-                    <p>Optional for blood gas interpretation. To calculate the anion gap, enter Na⁺, Cl⁻ and total CO₂ from the same serum chemistry panel.</p>
+                    <p class="abg-help abg-help-section">Optional for blood gas interpretation. To calculate the anion gap, enter Na⁺, Cl⁻ and total CO₂ from the same serum chemistry panel.</p>
                     <div class="abg-grid">
                         <div class="abg-field">
                             <label for="abgNa">
@@ -131,7 +131,16 @@ function openABGCalculator() {
 
                         <div class="abg-field">
                             <label for="abgTotalCO2">Serum total CO₂ <span>mmol/L</span></label>
-                            <input id="abgTotalCO2" type="number" min="1" max="60" step="0.1" placeholder="24">
+                            <input
+                                id="abgTotalCO2"
+                                type="number"
+                                min="1"
+                                max="60"
+                                step="0.1"
+                                placeholder="24"
+                                aria-describedby="abgTotalCO2Note"
+                            >
+                            <p id="abgTotalCO2Note" class="abg-help">If the laboratory reports “less than” a value (for example &lt;5), entering that value gives a minimum: the true anion gap may be higher.</p>
                         </div>
 
                     </div>
