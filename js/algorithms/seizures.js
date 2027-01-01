@@ -27,7 +27,7 @@ function openSeizures() {
                 <div class="seizures-header">
 
                     <div>
-                        <h2 id="seizuresTitle">🧠 Seizures & Status Epilepticus</h2>
+                        <h2 id="seizuresTitle">Seizures & Status Epilepticus</h2>
                         <p>Recognition & Initial Management Quick Reference</p>
                     </div>
 

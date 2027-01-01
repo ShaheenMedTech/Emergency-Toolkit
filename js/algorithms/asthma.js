@@ -27,7 +27,7 @@ function openAsthma() {
                 <div class="asthma-header">
 
                     <div>
-                        <h2 id="asthmaTitle">🫁 Acute Asthma</h2>
+                        <h2 id="asthmaTitle">Acute Asthma</h2>
                         <p>Adult Severe / Life-Threatening Asthma Quick Reference</p>
                     </div>
 

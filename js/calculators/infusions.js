@@ -26,7 +26,7 @@ function openInfusionsCalculator() {
 
                 <div class="infusions-header">
                     <div>
-                        <h2 id="infusionsTitle">💉 Infusion Calculator</h2>
+                        <h2 id="infusionsTitle">Infusion Calculator</h2>
                         <p>Emergency infusion rate calculation</p>
                     </div>
 

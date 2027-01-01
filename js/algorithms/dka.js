@@ -27,7 +27,7 @@ function openDKA() {
                 <div class="dka-header">
 
                     <div>
-                        <h2 id="dkaTitle">🩸 Diabetic Ketoacidosis (DKA)</h2>
+                        <h2 id="dkaTitle">Diabetic Ketoacidosis (DKA)</h2>
                         <p>Adult Recognition & Initial Management Quick Reference</p>
                     </div>
 

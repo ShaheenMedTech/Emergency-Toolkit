@@ -24,7 +24,7 @@ function openABGCalculator() {
 
                 <div class="abg-header">
                     <div>
-                        <h2 id="abgTitle">🫁 ABG / Acid–Base Calculator</h2>
+                        <h2 id="abgTitle">ABG / Acid–Base Calculator</h2>
                         <p>Arterial blood gas analysis</p>
                     </div>
 

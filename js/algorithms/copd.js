@@ -27,7 +27,7 @@ function openCOPD() {
                 <div class="copd-header">
 
                     <div>
-                        <h2 id="copdTitle">🫁 COPD Exacerbation</h2>
+                        <h2 id="copdTitle">COPD Exacerbation</h2>
                         <p>Adult Acute Exacerbation Quick Reference</p>
                     </div>
 

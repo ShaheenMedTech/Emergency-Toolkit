@@ -27,7 +27,7 @@ function openToxicology() {
                 <div class="toxicology-header">
 
                     <div>
-                        <h2 id="toxicologyTitle">☣️ Emergency Toxicology</h2>
+                        <h2 id="toxicologyTitle">Emergency Toxicology</h2>
                         <p>Poisoning & Overdose Quick Reference</p>
                     </div>
 

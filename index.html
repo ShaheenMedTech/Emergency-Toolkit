@@ -9,249 +9,88 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body>
+<body class="dark-mode">
+
+    <script>
+        // Applied before first paint. Dark is the default.
+        try {
+            if (localStorage.getItem("theme") === "light") {
+                document.body.classList.remove("dark-mode");
+            }
+        } catch (error) { /* Storage unavailable: keep the default. */ }
+    </script>
 
     <header class="topbar">
-        <div class="brand">
-            <span class="brand-icon">🚑</span>
-            <div>
-                <h1>Emergency Toolkit</h1>
-                <p>Emergency Medicine • Point of Care</p>
-            </div>
-        </div>
+        <h1>Emergency Toolkit</h1>
 
-        <button id="themeToggle" class="theme-button">
-            🌙
+        <label class="search">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+            <input id="toolSearch" type="search" aria-label="Search 29 tools" placeholder="Search 29 tools" autocomplete="off">
+        </label>
+
+        <button id="themeToggle" class="theme-button" type="button" aria-label="Switch between dark and light theme">
+            <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>
+            <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 14.5A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg>
         </button>
     </header>
 
 
-    <main class="container">
+    <main class="home" id="home">
 
-        <section class="hero">
-            <h2>Emergency Medicine Toolkit</h2>
-
-            <p>
-                Fast clinical calculators and emergency references
-                designed for point-of-care use.
-            </p>
+        <section class="group group-critical" aria-labelledby="group-critical">
+            <h2 id="group-critical">Time-critical</h2>
+            <div class="tiles">
+                    <button type="button" class="tool tool-lead" onclick="openCardiacArrest()" data-keywords="CPR ALS VF VT asystole PEA">
+                        <span><strong>Cardiac Arrest</strong><small>Adult resuscitation</small></span>
+                        <svg aria-hidden="true" viewBox="0 0 56 28"><path d="M1 16h14l4-6 5 16 7-24 5 18 3-4h16"/></svg>
+                    </button>
+                    <button type="button" class="tool" onclick="openAirway()"><strong>Airway</strong><small>Emergency airway management</small></button>
+                    <button type="button" class="tool" onclick="openAnaphylaxis()"><strong>Anaphylaxis</strong><small>Recognition &amp; initial management</small></button>
+                    <button type="button" class="tool" onclick="openTrauma()"><strong>Trauma</strong><small>ABCDE approach</small></button>
+                    <button type="button" class="tool" onclick="openSepsis()"><strong>Sepsis</strong><small>Recognition &amp; management</small></button>
+                    <button type="button" class="tool" onclick="openStroke()" data-keywords="CVA TIA"><strong>Stroke</strong><small>Acute stroke assessment</small></button>
+                    <button type="button" class="tool" onclick="openACS()" data-keywords="STEMI NSTEMI MI myocardial infarction chest pain"><strong>ACS</strong><small>Acute coronary syndrome</small></button>
+            </div>
         </section>
 
-
-        <section class="section">
-
-            <div class="section-title">
-                <span>🔢</span>
-                <h2>Clinical Calculators</h2>
+        <section class="group group-quick" aria-labelledby="group-quick">
+            <h2 id="group-quick">Calculators and drugs</h2>
+            <div class="tiles">
+                    <button type="button" class="tool" onclick="openGCSCalculator()"><strong>GCS</strong><small>Glasgow Coma Scale</small></button>
+                    <button type="button" class="tool" onclick="openNEWS2Calculator()"><strong>NEWS2</strong><small>National Early Warning Score</small></button>
+                    <button type="button" class="tool" onclick="openShockIndexCalculator()"><strong>Shock Index</strong><small>Heart rate / systolic BP</small></button>
+                    <button type="button" class="tool" onclick="openABGCalculator()" data-keywords="blood gas anion gap"><strong>ABG</strong><small>Acid-base analysis</small></button>
+                    <button type="button" class="tool" onclick="openEmergencyDrugs()" data-keywords="medication"><strong>Emergency Drugs</strong><small>Adult emergency medications</small></button>
+                    <button type="button" class="tool" onclick="openPaediatric()" data-keywords="children child"><strong>Pediatric</strong><small>Paediatric emergency assessment</small></button>
+                    <button type="button" class="tool" onclick="openInfusionsCalculator()" data-keywords="drip pump rate"><strong>Infusions</strong><small>Drips &amp; calculations</small></button>
             </div>
-
-            <div class="card-grid">
-
-                <button class="tool-card">
-                    <span class="tool-icon">🧠</span>
-                    <strong>GCS</strong>
-                    <small>Glasgow Coma Scale</small>
-                </button>
-
-                <button class="tool-card">
-                    <span class="tool-icon">📊</span>
-                    <strong>NEWS2</strong>
-                    <small>National Early Warning Score</small>
-                </button>
-
-                <button class="tool-card">
-                    <span class="tool-icon">❤️</span>
-                    <strong>Shock Index</strong>
-                    <small>Heart rate / systolic BP</small>
-                </button>
-
-                <button class="tool-card">
-                    <span class="tool-icon">🫁</span>
-                    <strong>ABG</strong>
-                    <small>Acid-base analysis</small>
-                </button>
-
-            </div>
-
         </section>
 
-
-<section class="section">
-
-    <div class="section-title">
-        <span>🚨</span>
-        <h2>Emergency Algorithms</h2>
-    </div>
-
-    <div class="card-grid">
-
-        <button class="tool-card" onclick="openCardiacArrest()">
-            <span class="tool-icon">💓</span>
-            <strong>Cardiac Arrest</strong>
-            <small>Adult resuscitation</small>
-        </button>
-
-<button class="tool-card" onclick="openSepsis()">
-    <span class="tool-icon">🦠</span>
-    <strong>Sepsis</strong>
-    <small>Recognition &amp; management</small>
-</button>
-
-<button class="tool-card" onclick="openToxicology()">
-    <span class="tool-icon">☣️</span>
-    <strong>Toxicology</strong>
-    <small>Poisoning &amp; overdose</small>
-</button>
-
-<button class="tool-card" onclick="openAnaphylaxis()">
-    <span class="tool-icon">⚠️</span>
-    <strong>Anaphylaxis</strong>
-    <small>Recognition &amp; initial management</small>
-</button>
-
-<button class="tool-card" onclick="openAsthma()">
-    <span class="tool-icon">🫁</span>
-    <strong>Acute Asthma</strong>
-    <small>Severe &amp; life-threatening asthma</small>
-</button>
-
-<button class="tool-card" onclick="openCOPD()">
-    <span class="tool-icon">🫁</span>
-    <strong>COPD Exacerbation</strong>
-    <small>Adult acute COPD management</small>
-</button>
-
-<button class="tool-card" onclick="openPulmonaryOedema()">
-    <span class="tool-icon">🫀</span>
-    <strong>Acute Pulmonary Oedema</strong>
-    <small>Adult acute pulmonary oedema</small>
-</button>
-
-<button class="tool-card" onclick="openGIBleeding()">
-    <span class="tool-icon">🩸</span>
-    <strong>GI Bleeding</strong>
-    <small>Acute gastrointestinal bleeding</small>
-</button>
-
-<button class="tool-card" onclick="openPancreatitis()">
-    <span class="tool-icon">🩺</span>
-    <strong>Acute Pancreatitis</strong>
-    <small>Initial assessment &amp; management</small>
-</button>
-
-<button class="tool-card" onclick="openAcuteAbdomen()">
-    <span class="tool-icon">🩺</span>
-    <strong>Acute Abdomen</strong>
-    <small>Emergency abdominal assessment</small>
-</button>
-
-<button class="tool-card" onclick="openBowelObstruction()">
-    <span class="tool-icon">🔄</span>
-    <strong>Bowel Obstruction</strong>
-    <small>Adult bowel obstruction assessment</small>
-</button>
-
-        <button class="tool-card" onclick="openTrauma()">
-    <span class="tool-icon">🩸</span>
-    <strong>Trauma</strong>
-    <small>ABCDE approach</small>
-</button>
-
-        <button class="tool-card" onclick="openAirway()">
-    <span class="tool-icon">🫁</span>
-    <strong>Airway</strong>
-    <small>Emergency airway management</small>
-</button>
-
-<button class="tool-card" onclick="openBreathing()">
-    <span class="tool-icon">🫁</span>
-    <strong>Breathing</strong>
-    <small>Emergency respiratory management</small>
-</button>
-
-<button class="tool-card" onclick="openCirculation()">
-    <span class="tool-icon">❤️</span>
-    <strong>Circulation</strong>
-    <small>Emergency circulation &amp; shock</small>
-</button>
-
-<button class="tool-card" onclick="openDisability()">
-    <span class="tool-icon">🧠</span>
-    <strong>Disability</strong>
-    <small>Emergency neurological assessment</small>
-</button>
-
-<button class="tool-card" onclick="openExposure()">
-    <span class="tool-icon">🌡️</span>
-    <strong>Exposure</strong>
-    <small>Exposure &amp; environment assessment</small>
-</button>
-
-<button class="tool-card" onclick="openStroke()">
-    <span class="tool-icon">🧠</span>
-    <strong>Stroke</strong>
-    <small>Acute stroke assessment</small>
-</button>
-
-<button class="tool-card" onclick="openElectrolytes()">
-    <span class="tool-icon">⚡</span>
-    <strong>Electrolytes</strong>
-    <small>Electrolyte emergencies</small>
-</button>
-
-<button class="tool-card" onclick="openSeizures()">
-    <span class="tool-icon">⚡</span>
-    <strong>Seizures</strong>
-    <small>Seizure &amp; status epilepticus</small>
-</button>
-
-<button class="tool-card" onclick="openDKA()">
-    <span class="tool-icon">🩸</span>
-    <strong>DKA</strong>
-    <small>Diabetic ketoacidosis</small>
-</button>
-
-<button class="tool-card" onclick="openACS()">
-    <span class="tool-icon">❤️</span>
-    <strong>ACS</strong>
-    <small>Acute coronary syndrome</small>
-</button>
-
-    </div>
-
-</section>
-
-
-        <section class="section">
-
-            <div class="section-title">
-                <span>💊</span>
-                <h2>Emergency Drugs</h2>
+        <section class="group group-others" aria-labelledby="group-others">
+            <h2 id="group-others">All other algorithms</h2>
+            <div class="tiles">
+                    <button type="button" class="tool" onclick="openBreathing()"><strong>Breathing</strong><small>Emergency respiratory management</small></button>
+                    <button type="button" class="tool" onclick="openCirculation()"><strong>Circulation</strong><small>Emergency circulation &amp; shock</small></button>
+                    <button type="button" class="tool" onclick="openDisability()"><strong>Disability</strong><small>Emergency neurological assessment</small></button>
+                    <button type="button" class="tool" onclick="openExposure()"><strong>Exposure</strong><small>Exposure &amp; environment assessment</small></button>
+                    <button type="button" class="tool" onclick="openAsthma()"><strong>Acute Asthma</strong><small>Severe &amp; life-threatening asthma</small></button>
+                    <button type="button" class="tool" onclick="openCOPD()"><strong>COPD Exacerbation</strong><small>Adult acute COPD management</small></button>
+                    <button type="button" class="tool" onclick="openPulmonaryOedema()" data-keywords="APO edema heart failure"><strong>Acute Pulmonary Oedema</strong><small>Adult acute pulmonary oedema</small></button>
+                    <button type="button" class="tool" onclick="openSeizures()" data-keywords="epilepsy"><strong>Seizures</strong><small>Seizure &amp; status epilepticus</small></button>
+                    <button type="button" class="tool" onclick="openDKA()"><strong>DKA</strong><small>Diabetic ketoacidosis</small></button>
+                    <button type="button" class="tool" onclick="openElectrolytes()" data-keywords="potassium sodium calcium magnesium hyperkalaemia hyponatraemia"><strong>Electrolytes</strong><small>Electrolyte emergencies</small></button>
+                    <button type="button" class="tool" onclick="openToxicology()" data-keywords="antidote"><strong>Toxicology</strong><small>Poisoning &amp; overdose</small></button>
+                    <button type="button" class="tool" onclick="openGIBleeding()"><strong>GI Bleeding</strong><small>Acute gastrointestinal bleeding</small></button>
+                    <button type="button" class="tool" onclick="openAcuteAbdomen()"><strong>Acute Abdomen</strong><small>Emergency abdominal assessment</small></button>
+                    <button type="button" class="tool" onclick="openPancreatitis()"><strong>Acute Pancreatitis</strong><small>Initial assessment &amp; management</small></button>
+                    <button type="button" class="tool" onclick="openBowelObstruction()"><strong>Bowel Obstruction</strong><small>Adult bowel obstruction assessment</small></button>
             </div>
-
-            <div class="card-grid">
-
-                <button class="tool-card" onclick="openEmergencyDrugs()">
-    <span class="tool-icon">💊</span>
-    <strong>Emergency Drugs</strong>
-    <small>Adult emergency medications</small>
-</button>
-
-                <button class="tool-card" onclick="openPaediatric()">
-    <span class="tool-icon">👶</span>
-    <strong>Pediatric</strong>
-    <small>Paediatric emergency assessment</small>
-</button>
-
-                <button class="tool-card" onclick="openInfusionsCalculator()">
-    <span class="tool-icon">💧</span>
-    <strong>Infusions</strong>
-    <small>Drips &amp; calculations</small>
-</button>
-
-            </div>
-
         </section>
+
+        <div class="no-results" id="noResults" role="status" hidden>
+            <p>No tools match “<span id="noResultsQuery"></span>”.</p>
+            <button type="button" id="clearSearch">Clear search</button>
+        </div>
 
     </main>
 

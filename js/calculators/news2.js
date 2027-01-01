@@ -26,7 +26,7 @@ function openNEWS2Calculator() {
 
                 <div class="news2-header">
                     <div>
-                        <h2 id="news2Title">📊 NEWS2 Calculator</h2>
+                        <h2 id="news2Title">NEWS2 Calculator</h2>
                         <p>National Early Warning Score 2</p>
                     </div>
 

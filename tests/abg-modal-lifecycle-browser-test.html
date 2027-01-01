@@ -61,9 +61,12 @@ frame.addEventListener("load", () => {
                 const controls = [...modal.querySelectorAll('button, input, select, textarea, a[href], [tabindex]:not([tabindex="-1"])')].filter(el => !el.disabled && el.offsetParent !== null);
                 const first = controls[0], last = controls[controls.length - 1];
                 last.focus(); const tab = new win.KeyboardEvent("keydown", { key: "Tab", cancelable: true }); doc.dispatchEvent(tab);
-                assert(tab.defaultPrevented && doc.activeElement === first, "Forward Tab wraps");
+                // From 1100px the tool sits beside the list, so Tab must be free to leave it.
+                const traps = width < 1100;
+                assert(tab.defaultPrevented === traps && doc.activeElement === (traps ? first : last), "Forward Tab wraps only when the tool covers the page");
+                first.focus();
                 const back = new win.KeyboardEvent("keydown", { key: "Tab", shiftKey: true, cancelable: true }); doc.dispatchEvent(back);
-                assert(back.defaultPrevented && doc.activeElement === last, "Shift Tab wraps");
+                assert(back.defaultPrevented === traps && doc.activeElement === (traps ? last : first), "Shift Tab wraps only when the tool covers the page");
                 doc.getElementById("abgPH").focus(); const middle = new win.KeyboardEvent("keydown", { key: "Tab", cancelable: true }); doc.dispatchEvent(middle);
                 assert(!middle.defaultPrevented, "Interior Tab remains native");
                 if (cycle % 2) doc.getElementById("closeABG").click();

@@ -39,7 +39,7 @@ function openGCSCalculator() {
 
                     <div>
                         <h2 id="gcsTitle" style="margin:0;">
-                            🧠 GCS Calculator
+                            GCS Calculator
                         </h2>
 
                         <p style="
@@ -120,11 +120,6 @@ function openGCSCalculator() {
                         5 — Oriented
                     </label><br>
                     <label>
-    <input type="radio" name="gcsVerbal" value="NT">
-    NT — Not testable
-</label>
-
-                    <label>
                         <input type="radio" name="gcsVerbal" value="4">
                         4 — Confused
                     </label><br>
@@ -142,8 +137,12 @@ function openGCSCalculator() {
                     <label>
                         <input type="radio" name="gcsVerbal" value="1">
                         1 — None
-                    </label>
+                    </label><br>
 
+                    <label>
+                        <input type="radio" name="gcsVerbal" value="NT">
+                        NT — Not testable
+                    </label>
 
                 </div>
 

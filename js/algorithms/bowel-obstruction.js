@@ -27,7 +27,7 @@ function openBowelObstruction() {
                 <div class="bowel-obstruction-header">
 
                     <div>
-                        <h2 id="bowelObstructionTitle">🔄 Bowel Obstruction</h2>
+                        <h2 id="bowelObstructionTitle">Bowel Obstruction</h2>
                         <p>Adult Emergency Assessment Quick Reference</p>
                     </div>
 

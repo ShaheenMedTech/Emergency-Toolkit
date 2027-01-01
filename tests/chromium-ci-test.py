@@ -55,6 +55,11 @@ def validate(result, kind, width=None):
         expected = {"exampleTransitions": 18, "primaryBoundaries": 30, "numericalDisplayCases": 7} if kind == "fixtures" else {"transitions": 14, "winterCases": 7}
         if any(result.get(key) != value for key, value in expected.items()):
             raise ValueError(f"Incomplete {kind} coverage")
+    elif kind == "home":
+        expected = {(width, theme) for width in (390, 1280) for theme in ("light", "dark")}
+        checks = result.get("checks")
+        if not isinstance(checks, list) or {(c.get("width"), c.get("theme")) for c in checks} != expected or any(c.get("tools") != 29 for c in checks):
+            raise ValueError("Incomplete home and tool coverage")
     else:
         checks = result.get("checks")
         widths = (390, 1280) if kind == "lifecycle" else (320, 360, 390, 1280)
@@ -126,7 +131,8 @@ def main():
              ("safety", "abg-result-safety-browser-test.html", 1280),
              ("safety", "abg-result-safety-browser-test.html", 390),
              ("lifecycle", "abg-modal-lifecycle-browser-test.html", None),
-             ("overflow", "abg-mobile-overflow-browser-test.html", None)]
+             ("overflow", "abg-mobile-overflow-browser-test.html", None),
+             ("home", "home-tools-browser-test.html", None)]
     for kind, filename, width in cases:
         with tempfile.TemporaryDirectory(prefix="abg-ci-") as temp:
             harness = ROOT / "tests" / filename

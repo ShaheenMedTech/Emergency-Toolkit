@@ -27,7 +27,7 @@ function openGIBleeding() {
                 <div class="gi-bleeding-header">
 
                     <div>
-                        <h2 id="giBleedingTitle">🩸 Acute GI Bleeding</h2>
+                        <h2 id="giBleedingTitle">Acute GI Bleeding</h2>
                         <p>Recognition & Initial Management Quick Reference</p>
                     </div>
 

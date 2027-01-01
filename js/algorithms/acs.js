@@ -27,7 +27,7 @@ function openACS() {
                 <div class="acs-header">
 
                     <div>
-                        <h2 id="acsTitle">❤️ Acute Coronary Syndrome</h2>
+                        <h2 id="acsTitle">Acute Coronary Syndrome</h2>
                         <p>Adult Recognition & Initial Management Quick Reference</p>
                     </div>
 

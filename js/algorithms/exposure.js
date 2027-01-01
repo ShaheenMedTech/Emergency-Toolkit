@@ -26,7 +26,7 @@ function openExposure() {
 
                 <div class="exposure-header">
                     <div>
-                        <h2 id="exposureTitle">🌡️ Adult Emergency Exposure</h2>
+                        <h2 id="exposureTitle">Adult Emergency Exposure</h2>
                         <p>Exposure & Environment Quick Reference</p>
                     </div>
 

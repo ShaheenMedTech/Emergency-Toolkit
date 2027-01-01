@@ -6,8 +6,8 @@ Repo: `ShaheenMedTech/Emergency-Toolkit`, branch `main`. Live demo: https://shah
 ## Stack and layout
 Plain HTML, CSS and JavaScript. No framework, package manager or build step.
 - `index.html` — the page; loads every script with a `<script>` tag. A new module needs its tag here.
-- `js/app.js` — shared app code. `js/calculators/` — GCS, NEWS2, Shock Index, ABG (`acid-base.js`), infusions. `js/algorithms/` — one file per topic.
-- `css/style.css` — all styles, light and dark.
+- `js/app.js` — shared app code: theme, search, and the open tool. From 1100px wide a tool opens beside the list; below that it covers the page. `js/calculators/` — GCS, NEWS2, Shock Index, ABG (`acid-base.js`), infusions. `js/algorithms/` — one file per topic.
+- `css/style.css` — all styles, light and dark (dark is the default). `fonts/` holds Barlow (SIL OFL), served locally.
 - `docs/clinical-safety/` — ABG and infusion specs and decisions. Read the relevant one before touching those calculators.
 
 ## Checks
