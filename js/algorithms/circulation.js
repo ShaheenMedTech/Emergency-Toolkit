@@ -26,7 +26,7 @@ function openCirculation() {
 
                 <div class="circulation-header">
                     <div>
-                        <h2 id="circulationTitle">❤️ Adult Emergency Circulation</h2>
+                        <h2 id="circulationTitle">Adult Emergency Circulation</h2>
                         <p>Assessment & Shock Management Quick Reference</p>
                     </div>
 

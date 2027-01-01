@@ -27,7 +27,7 @@ function openPulmonaryOedema() {
                 <div class="pulmonary-oedema-header">
 
                     <div>
-                        <h2 id="pulmonaryOedemaTitle">🫀 Acute Pulmonary Oedema</h2>
+                        <h2 id="pulmonaryOedemaTitle">Acute Pulmonary Oedema</h2>
                         <p>Adult Acute Cardiogenic Pulmonary Oedema Quick Reference</p>
                     </div>
 

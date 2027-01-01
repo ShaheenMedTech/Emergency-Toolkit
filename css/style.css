@@ -1,13 +1,46 @@
+/* =================================
+   Fonts (SIL Open Font License, see fonts/OFL.txt)
+   ================================= */
+
+@font-face { font-family: Barlow; font-weight: 400; font-display: swap; src: url("../fonts/barlow-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: Barlow; font-weight: 500; font-display: swap; src: url("../fonts/barlow-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: Barlow; font-weight: 600 700; font-display: swap; src: url("../fonts/barlow-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 600; font-display: swap; src: url("../fonts/barlow-semi-condensed-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 700; font-display: swap; src: url("../fonts/barlow-semi-condensed-latin-700-normal.woff2") format("woff2"); }
+
+/* =================================
+   Theme
+   ================================= */
+
 :root {
-    --bg: #f4f7fb;
+    --bg: #f2f5fa;
     --surface: #ffffff;
-    --surface-soft: #eef3f8;
-    --text: #17202a;
-    --muted: #667085;
-    --border: #d9e2ec;
-    --accent: #c62828;
-    --accent-dark: #8e1b1b;
-    --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    --surface-soft: #e4eaf4;
+    --text: #0f1b30;
+    --muted: #4a5b76;
+    --border: #cfd8e6;
+    --control-border: #6f819d;
+    --critical: #ffb547;
+    --critical-ink: #1a1205;
+    --critical-text: #7a4a00;
+    --critical-border: #b98532;
+    --focus: #1d4ed8;
+    --display: "Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif;
+    --topbar-height: 76px;
+    --list-width: 400px;
+}
+
+body.dark-mode {
+    --bg: #0b1322;
+    --surface: #142036;
+    --surface-soft: #1d2c48;
+    --text: #e8eef8;
+    --muted: #a9b9d1;
+    --border: #2b3c5a;
+    --control-border: #5d7192;
+    --critical-text: #ffc56b;
+    --critical-border: #8a6a35;
+    --focus: #93c5fd;
 }
 
 * {
@@ -17,222 +50,440 @@
 }
 
 body {
-    font-family:
-        Inter,
-        system-ui,
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        sans-serif;
-
+    font-family: Barlow, system-ui, -apple-system, "Segoe UI", sans-serif;
     background: var(--bg);
     color: var(--text);
     min-height: 100vh;
     line-height: 1.5;
 }
 
-button {
+button,
+input,
+select,
+textarea {
     font: inherit;
 }
 
+.topbar button:focus-visible,
+.home button:focus-visible,
+.search:focus-within,
+footer a:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+}
+
+/* =================================
+   Top bar and search
+   ================================= */
+
 .topbar {
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    padding: 18px 5%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
     position: sticky;
     top: 0;
     z-index: 10;
-}
-
-.brand {
+    height: var(--topbar-height);
+    padding: 0 max(16px, calc((100vw - 1240px) / 2));
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 24px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
 }
 
-.brand-icon {
-    font-size: 2rem;
+.topbar h1 {
+    font: 700 1.625rem/1.2 var(--display);
+    white-space: nowrap;
 }
 
-.brand h1 {
-    font-size: 1.25rem;
-    line-height: 1.2;
-}
-
-.brand p {
+.search {
+    flex: 1;
+    min-width: 0;
+    height: 48px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--control-border);
+    border-radius: 8px;
     color: var(--muted);
-    font-size: 0.85rem;
-    margin-top: 3px;
+}
+
+.search svg,
+.theme-button svg {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.search input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--text);
+    font-size: 1rem;
+}
+
+.search input::placeholder {
+    color: var(--muted);
+    opacity: 1;
 }
 
 .theme-button {
-    width: 42px;
-    height: 42px;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    background: var(--surface);
+    width: 48px;
+    height: 48px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--control-border);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text);
     cursor: pointer;
-    font-size: 1.1rem;
 }
 
 .theme-button:hover {
     background: var(--surface-soft);
 }
 
-.container {
-    width: min(1200px, 92%);
+.icon-moon,
+body.dark-mode .icon-sun {
+    display: block;
+}
+
+.icon-sun,
+body.dark-mode .icon-moon {
+    display: none;
+}
+
+/* =================================
+   Home
+   ================================= */
+
+.home {
+    max-width: 1240px;
     margin: 0 auto;
-    padding: 40px 0 60px;
+    padding: 28px 0 48px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    grid-template-rows: auto 1fr;
+    gap: 32px 40px;
+    align-items: start;
 }
 
-.hero {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 40px;
-    margin-bottom: 32px;
-    box-shadow: var(--shadow);
-}
-
-.hero h2 {
-    font-size: clamp(1.8rem, 4vw, 2.7rem);
-    margin-bottom: 10px;
-}
-
-.hero p {
-    max-width: 700px;
+.group h2 {
+    margin-bottom: 12px;
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.3;
     color: var(--muted);
-    font-size: 1.05rem;
 }
 
-.section {
-    margin-top: 36px;
+.group-critical h2 {
+    color: var(--critical-text);
 }
 
-.section-title {
+.group-others {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+}
+
+.tiles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.tool {
+    scroll-margin: calc(var(--topbar-height) + 48px) 0 48px;
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.15s ease-out;
+}
+
+.tool strong {
+    display: block;
+    font-weight: 600;
+}
+
+.tool small {
+    display: block;
+    color: var(--muted);
+    font-size: 0.9375rem;
+    line-height: 1.35;
+}
+
+.group-critical .tool {
+    min-height: 104px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--critical-border);
+    border-radius: 8px;
+}
+
+.group-critical .tool strong {
+    margin-bottom: 4px;
+    font: 600 1.5625rem/1.15 var(--display);
+}
+
+.group-critical .tool-lead {
+    grid-column: 1 / -1;
+    min-height: 128px;
+    padding: 0 28px;
     display: flex;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 16px;
+    justify-content: space-between;
+    background: var(--critical);
+    border: 0;
+    color: var(--critical-ink);
 }
 
-.section-title span {
-    font-size: 1.4rem;
+.group-critical .tool-lead strong {
+    font-size: 2.5rem;
+    font-weight: 700;
 }
 
-.section-title h2 {
-    font-size: 1.25rem;
+.tool-lead small {
+    color: inherit;
+    font-size: 1.0625rem;
+    font-weight: 500;
 }
 
-.card-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
+.tool-lead svg {
+    width: 128px;
+    height: 64px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
-.tool-card {
-    text-align: left;
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    background: var(--surface);
-    padding: 22px;
-    min-height: 145px;
+.group-quick .tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.group-quick .tool {
+    min-height: 52px;
+    padding: 4px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--surface-soft);
+    text-align: center;
+}
+
+.group-quick .tool strong {
+    font: 600 1.0625rem/1.15 var(--display);
+}
+
+.group-others .tiles {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+}
+
+.group-others .tool {
+    min-height: 44px;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    background: transparent;
+}
+
+.group-others .tool strong {
+    font-size: 1.0625rem;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+/* Descriptions stay available to search and screen readers. */
+.group-quick .tool small,
+.group-others .tool small {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.group-quick .tool,
+.group-others .tool {
+    position: relative;
+}
+
+.tool:hover,
+.group-others .tool:hover {
+    background: var(--surface-soft);
+}
+
+.group-quick .tool:hover {
+    background: var(--border);
+}
+
+.group-critical .tool-lead:hover {
+    background: #ffc66f;
+}
+
+.home .tool[aria-current="true"] {
+    border-radius: 8px;
+    box-shadow: inset 0 0 0 2px var(--critical-text);
+    background: var(--surface-soft);
+}
+
+.home .tool-lead[aria-current="true"] {
+    box-shadow: inset 0 0 0 4px var(--critical-ink);
+    background: var(--critical);
+}
+
+.group-others .tool[aria-current="true"] {
+    padding-left: 12px;
+}
+
+.home [hidden] {
+    display: none;
+}
+
+.no-results {
+    grid-column: 1 / -1;
+}
+
+.no-results button {
+    min-height: 44px;
+    margin-top: 12px;
+    padding: 0 16px;
+    border: 1px solid var(--control-border);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text);
+    font-weight: 600;
     cursor: pointer;
-    box-shadow: var(--shadow);
-    transition:
-        transform 0.2s ease,
-        border-color 0.2s ease,
-        box-shadow 0.2s ease;
-}
-
-.tool-card:hover {
-    transform: translateY(-3px);
-    border-color: var(--accent);
-    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
-}
-
-.tool-icon {
-    display: block;
-    font-size: 1.7rem;
-    margin-bottom: 14px;
-}
-
-.tool-card strong {
-    display: block;
-    font-size: 1rem;
-    margin-bottom: 5px;
-}
-
-.tool-card small {
-    display: block;
-    color: var(--muted);
-    font-size: 0.85rem;
 }
 
 footer {
     border-top: 1px solid var(--border);
-    background: var(--surface);
+    padding: 24px 16px;
     text-align: center;
-    padding: 28px 5%;
     color: var(--muted);
-    font-size: 0.85rem;
-}
-
-footer span {
-    margin: 0 6px;
-}
-
-.disclaimer {
-    margin-top: 6px;
-    font-size: 0.75rem;
-}
-
-.developer-attribution {
-    margin-top: 16px;
-    color: var(--text);
-    line-height: 1.6;
-    overflow-wrap: anywhere;
+    font-size: 0.875rem;
 }
 
 .developer-attribution a {
     display: inline-block;
-    padding: 8px 0;
-    color: inherit;
+    padding: 10px 0;
+    color: var(--text);
     text-decoration: underline;
     text-underline-offset: 3px;
 }
 
+/* Single-column home: phones, and the list beside an open tool. */
 @media (max-width: 900px) {
-    .card-grid {
-        grid-template-columns: repeat(2, 1fr);
+    :root {
+        --topbar-height: 124px;
+    }
+
+    .topbar {
+        flex-wrap: wrap;
+        align-content: center;
+        justify-content: space-between;
+        gap: 8px 16px;
+    }
+
+    .search {
+        order: 3;
+        flex: 1 0 100%;
+    }
+
+    .theme-button {
+        width: 44px;
+        height: 44px;
+    }
+
+    .home {
+        padding: 16px 16px 32px;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .group-others {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .group h2 {
+        margin-bottom: 8px;
+        font-size: 1rem;
+    }
+
+    .tiles {
+        gap: 8px;
+    }
+
+    .group-others .tiles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 24px;
+    }
+
+    .group-others .tool strong {
+        font-size: 1rem;
     }
 }
 
 @media (max-width: 600px) {
-    .topbar {
-        padding: 14px 4%;
+    .tiles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .container {
-        width: 94%;
-        padding-top: 25px;
+    .group-critical .tool {
+        min-height: 64px;
+        padding: 8px 12px;
     }
 
-    .hero {
-        padding: 26px;
+    .group-critical .tool strong {
+        margin: 0;
+        font-size: 1.1875rem;
     }
 
-    .card-grid {
-        grid-template-columns: 1fr;
+    .group-critical .tool:not(.tool-lead) small {
+        display: none;
     }
 
-    .tool-card {
-        min-height: 120px;
+    .group-critical .tool-lead {
+        min-height: 76px;
+        padding: 0 16px;
     }
-}/* =========================
+
+    .group-critical .tool-lead strong {
+        font-size: 1.5rem;
+    }
+
+    .tool-lead small {
+        font-size: 0.875rem;
+    }
+
+    .tool-lead svg {
+        width: 56px;
+        height: 28px;
+    }
+
+    .group-quick .tool {
+        min-height: 48px;
+        padding: 4px;
+    }
+
+    .group-quick .tool strong {
+        font-size: 0.9375rem;
+    }
+}
+
+/* =========================
    GCS Calculator
    ========================= */
 
@@ -5202,178 +5453,6 @@ footer span {
     }
 }
 /* =================================
-   Global Dark Mode
-   ================================= */
-
-body.dark-mode {
-    background: #0f172a;
-    color: #e5e7eb;
-}
-
-body.dark-mode header {
-    background: #111827;
-    color: #f8fafc;
-    border-bottom-color: #334155;
-}
-
-body.dark-mode .hero {
-    background: #1e293b;
-    color: #f8fafc;
-    border-color: #334155;
-}
-
-body.dark-mode .section-title,
-body.dark-mode .section-title h2 {
-    color: #e5e7eb;
-}
-
-body.dark-mode .tool-card {
-    background: #1e293b;
-    color: #f8fafc;
-    border-color: #334155;
-}
-
-body.dark-mode .tool-card small {
-    color: #94a3b8;
-}
-
-body.dark-mode .tool-card:hover {
-    border-color: #64748b;
-}
-
-body.dark-mode footer {
-    background: #111827;
-    color: #94a3b8;
-    border-top-color: #334155;
-}
-
-body.dark-mode .theme-button {
-    background: #1e293b;
-    color: #f8fafc;
-    border-color: #475569;
-}
-
-
-/* =================================
-   Emergency Toolkit — Dark Theme
-   ================================= */
-
-body.dark-mode {
-    --bg: #0b1220;
-    --surface: #111827;
-    --surface-soft: #1e293b;
-    --text: #f8fafc;
-    --muted: #94a3b8;
-    --border: #334155;
-    --accent: #ef4444;
-    --accent-dark: #f87171;
-    --shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
-
-    background: var(--bg);
-    color: var(--text);
-}
-
-
-/* =================================
-   Main Layout
-   ================================= */
-
-body.dark-mode .topbar {
-    background: var(--surface);
-    border-bottom-color: var(--border);
-}
-
-body.dark-mode .brand p {
-    color: var(--muted);
-}
-
-body.dark-mode .theme-button {
-    background: var(--surface-soft);
-    color: var(--text);
-    border-color: var(--border);
-}
-
-body.dark-mode .theme-button:hover {
-    background: #273449;
-}
-
-body.dark-mode .hero {
-    background: var(--surface);
-    border-color: var(--border);
-    color: var(--text);
-}
-
-body.dark-mode .hero p {
-    color: var(--muted);
-}
-
-body.dark-mode .section-title,
-body.dark-mode .section-title h2 {
-    color: var(--text);
-}
-
-body.dark-mode .tool-card {
-    background: var(--surface);
-    border-color: var(--border);
-    color: var(--text);
-    box-shadow: var(--shadow);
-}
-
-body.dark-mode .tool-card small {
-    color: var(--muted);
-}
-
-body.dark-mode .tool-card:hover {
-    border-color: var(--accent);
-    box-shadow:
-        0 12px 30px rgba(0, 0, 0, 0.32);
-}
-
-body.dark-mode footer {
-    background: var(--surface);
-    border-top-color: var(--border);
-    color: var(--muted);
-}
-
-
-/* =================================
-   Dark Mode Transitions
-   ================================= */
-
-body,
-.topbar,
-.hero,
-.tool-card,
-footer,
-.theme-button {
-    transition:
-        background-color 0.2s ease,
-        color 0.2s ease,
-        border-color 0.2s ease,
-        box-shadow 0.2s ease;
-}
-
-
-/* =================================
-   Dark Mode — Typography Polish
-   ================================= */
-
-body.dark-mode .brand h1,
-body.dark-mode .section-title h2,
-body.dark-mode .tool-card strong {
-    color: #f8fafc;
-}
-
-body.dark-mode .brand p,
-body.dark-mode .hero p,
-body.dark-mode .tool-card small,
-body.dark-mode footer,
-body.dark-mode .disclaimer {
-    color: #94a3b8;
-}
-
-
-/* =================================
    Shared Modal Dark Theme
    All clinical dialogs use role="dialog". Keep overlays translucent.
    ================================= */
@@ -5548,4 +5627,187 @@ body.dark-mode #gcsOverlay :is(#closeGCS, #resetGCS) {
 
 body.dark-mode #gcsOverlay :is(#closeGCS, #resetGCS):hover {
     background: var(--modal-hover) !important;
+}
+
+/* =================================
+   Open tool: shared look, and the side-by-side view on wide screens.
+   app.js adds .tool-overlay to the element around every dialog.
+   ================================= */
+
+body.dark-mode {
+    --modal-focus: var(--focus);
+    --modal-control-border: var(--control-border);
+    --modal-primary: #e8eef8;
+    --modal-primary-hover: #ffffff;
+    --modal-hover: #2b3c5a;
+}
+
+body.dark-mode [role="dialog"] :is([class$="-calculate"], .calculate-button) {
+    color: #0b1322;
+}
+
+.tool-overlay h2,
+.tool-overlay h3 {
+    font-family: var(--display);
+}
+
+.tool-overlay .abg-grid {
+    align-items: end;
+}
+
+.tool-overlay [role="dialog"] input {
+    font-variant-numeric: tabular-nums;
+}
+
+.tool-overlay .abg-field input {
+    font: 600 1.375rem/1.2 var(--display);
+}
+
+.tool-overlay :is(#abgAG, #abgPrimary) {
+    font: 700 1.5rem/1.2 var(--display);
+    text-align: right;
+}
+
+/* !important: the GCS overlay and dialog carry inline styles. */
+@media (max-width: 600px) {
+    .tool-overlay {
+        padding: 0 !important;
+    }
+
+    .tool-overlay > [role="dialog"] {
+        width: 100% !important;
+        height: 100%;
+        max-height: 100% !important;
+        border-radius: 0 !important;
+    }
+
+    .tool-overlay .abg-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .tool-overlay .abg-field:has(.abg-help) {
+        grid-column: 1 / -1;
+    }
+
+    .tool-overlay .abg-field label {
+        font-size: 0.9375rem;
+        gap: 4px;
+    }
+}
+
+/* The tool covers the page: keep the page behind it still. */
+@media (max-width: 1099.98px) {
+    body.tool-open {
+        overflow: hidden;
+    }
+}
+
+@media (min-width: 1100px) {
+    body.tool-open .topbar {
+        padding: 0 24px;
+    }
+
+    body.tool-open .home {
+        width: var(--list-width);
+        margin: 0;
+        padding: 20px 24px 48px;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    body.tool-open .group-others {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    body.tool-open .tiles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    body.tool-open .group-others .tiles {
+        column-gap: 20px;
+        row-gap: 0;
+    }
+
+    body.tool-open .group h2 {
+        margin-bottom: 8px;
+        font-size: 1rem;
+    }
+
+    body.tool-open .group-critical .tool {
+        min-height: 60px;
+        padding: 8px 12px;
+    }
+
+    body.tool-open .group-critical .tool strong {
+        margin: 0;
+        font-size: 1.1875rem;
+    }
+
+    body.tool-open .group-critical .tool:not(.tool-lead) small,
+    body.tool-open .tool-lead svg {
+        display: none;
+    }
+
+    body.tool-open .group-critical .tool-lead {
+        min-height: 72px;
+    }
+
+    body.tool-open .group-critical .tool-lead strong {
+        font-size: 1.5rem;
+    }
+
+    body.tool-open .tool-lead small {
+        font-size: 0.875rem;
+    }
+
+    body.tool-open .group-others .tool strong {
+        font-size: 1rem;
+    }
+
+    body.tool-open footer {
+        width: var(--list-width);
+    }
+
+    .tool-overlay .abg-help-section + .abg-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: start;
+    }
+
+    .tool-overlay {
+        inset: var(--topbar-height) 0 0 var(--list-width) !important;
+        padding: 0 !important;
+        z-index: 5 !important;
+        display: block !important;
+        background: var(--surface) !important;
+        border-left: 1px solid var(--border);
+    }
+
+    .tool-overlay > [role="dialog"] {
+        width: 100% !important;
+        max-width: 920px !important;
+        height: 100%;
+        max-height: 100% !important;
+        margin: 0 auto;
+        overflow-y: auto;
+        border: 0;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+    }
+}
+
+@media print {
+    body.tool-open :is(.topbar, .home, footer) {
+        display: none;
+    }
+
+    .tool-overlay,
+    .tool-overlay > [role="dialog"] {
+        position: static !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+    }
 }

@@ -27,7 +27,7 @@ function openPancreatitis() {
                 <div class="pancreatitis-header">
 
                     <div>
-                        <h2 id="pancreatitisTitle">🩺 Acute Pancreatitis</h2>
+                        <h2 id="pancreatitisTitle">Acute Pancreatitis</h2>
                         <p>Recognition & Initial Management Quick Reference</p>
                     </div>
 

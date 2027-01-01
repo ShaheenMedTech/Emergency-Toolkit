@@ -27,7 +27,7 @@ function openSepsis() {
                 <div class="sepsis-header">
 
                     <div>
-                        <h2 id="sepsisTitle">🦠 Adult Sepsis</h2>
+                        <h2 id="sepsisTitle">Adult Sepsis</h2>
                         <p>Recognition & Management Quick Reference</p>
                     </div>
 

@@ -26,7 +26,7 @@ function openAirway() {
                 <div class="airway-header">
 
                     <div>
-                        <h2 id="airwayTitle">🫁 Adult Emergency Airway</h2>
+                        <h2 id="airwayTitle">Adult Emergency Airway</h2>
                         <p>Assessment & Management Quick Reference</p>
                     </div>
 

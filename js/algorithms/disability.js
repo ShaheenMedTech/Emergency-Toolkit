@@ -26,7 +26,7 @@ function openDisability() {
 
                 <div class="disability-header">
                     <div>
-                        <h2 id="disabilityTitle">🧠 Adult Emergency Disability</h2>
+                        <h2 id="disabilityTitle">Adult Emergency Disability</h2>
                         <p>Neurological Assessment Quick Reference</p>
                     </div>
 

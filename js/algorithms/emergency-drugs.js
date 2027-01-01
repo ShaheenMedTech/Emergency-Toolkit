@@ -28,7 +28,7 @@ function openEmergencyDrugs() {
                 <div class="drugs-header">
 
                     <div>
-                        <h2 id="drugsTitle">💊 Adult Emergency Drugs</h2>
+                        <h2 id="drugsTitle">Adult Emergency Drugs</h2>
                         <p>Acute Care Quick Reference</p>
                     </div>
 

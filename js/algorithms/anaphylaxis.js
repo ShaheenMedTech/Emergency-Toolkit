@@ -27,7 +27,7 @@ function openAnaphylaxis() {
                 <div class="anaphylaxis-header">
 
                     <div>
-                        <h2 id="anaphylaxisTitle">⚠️ Adult Anaphylaxis</h2>
+                        <h2 id="anaphylaxisTitle">Adult Anaphylaxis</h2>
                         <p>Recognition & Initial Management Quick Reference</p>
                     </div>
 

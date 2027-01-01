@@ -26,7 +26,7 @@ function openCardiacArrest() {
 
                 <div class="arrest-header">
                     <div>
-                        <h2 id="arrestTitle">🚨 Adult Cardiac Arrest</h2>
+                        <h2 id="arrestTitle">Adult Cardiac Arrest</h2>
                         <p>ALS Quick Reference — ERC 2025</p>
                     </div>
 

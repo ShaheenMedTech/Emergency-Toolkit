@@ -27,7 +27,7 @@ function openElectrolytes() {
                 <div class="electrolytes-header">
 
                     <div>
-                        <h2 id="electrolytesTitle">⚡ Electrolyte Emergencies</h2>
+                        <h2 id="electrolytesTitle">Electrolyte Emergencies</h2>
                         <p>Adult Recognition & Initial Management</p>
                     </div>
 

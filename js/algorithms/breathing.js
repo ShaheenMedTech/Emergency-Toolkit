@@ -25,7 +25,7 @@ function openBreathing() {
 
                 <div class="breathing-header">
                     <div>
-                        <h2 id="breathingTitle">🫁 Adult Emergency Breathing</h2>
+                        <h2 id="breathingTitle">Adult Emergency Breathing</h2>
                         <p>Assessment & Management Quick Reference</p>
                     </div>
 

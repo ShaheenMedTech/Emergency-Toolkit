@@ -26,7 +26,7 @@ function openShockIndexCalculator() {
 
                 <div class="shock-header">
                     <div>
-                        <h2 id="shockTitle">❤️ Shock Index</h2>
+                        <h2 id="shockTitle">Shock Index</h2>
                         <p>Heart Rate ÷ Systolic Blood Pressure</p>
                     </div>
 

@@ -89,6 +89,7 @@ Emergency-Toolkit/
 ├── assets/
 ├── css/
 │   └── style.css
+├── fonts/
 ├── js/
 │   ├── algorithms/
 │   │   ├── acs.js

@@ -27,7 +27,7 @@ function openStroke() {
                 <div class="stroke-header">
 
                     <div>
-                        <h2 id="strokeTitle">🧠 Acute Stroke</h2>
+                        <h2 id="strokeTitle">Acute Stroke</h2>
                         <p>Recognition & Initial Management Quick Reference</p>
                     </div>
 

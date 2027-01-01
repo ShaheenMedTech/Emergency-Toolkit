@@ -26,7 +26,7 @@ function openPaediatric() {
 
                 <div class="paediatric-header">
                     <div>
-                        <h2 id="paediatricTitle">👶 Paediatric Emergency</h2>
+                        <h2 id="paediatricTitle">Paediatric Emergency</h2>
                         <p>Recognition & Initial Management Quick Reference</p>
                     </div>
 

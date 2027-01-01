@@ -27,7 +27,7 @@ function openAcuteAbdomen() {
                 <div class="acute-abdomen-header">
 
                     <div>
-                        <h2>🩺 Acute Abdomen</h2>
+                        <h2 id="acuteAbdomenTitle">Acute Abdomen</h2>
                         <p>Adult Emergency Assessment Quick Reference</p>
                     </div>
 

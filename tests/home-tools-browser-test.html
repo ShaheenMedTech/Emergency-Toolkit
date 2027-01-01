@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Home, search and open-tool regression</title>
+<body>
+<pre id="verification">RUNNING</pre>
+<script src="browser-harness-guard.js"></script>
+<iframe id="app" title="Emergency Toolkit home test" height="900" src="../index.html"></iframe>
+<script>
+const frame = document.getElementById("app");
+const assert = (condition, message) => { if (!condition) throw Error(message); };
+const settle = () => new Promise(resolve => setTimeout(resolve, 0));
+frame.addEventListener("load", async () => {
+    try {
+        const win = frame.contentWindow, doc = frame.contentDocument;
+        const tools = [...doc.querySelectorAll(".tool")];
+        const dialogs = () => doc.querySelectorAll('[role="dialog"]');
+        const visible = () => tools.filter(tool => !tool.hidden);
+        const search = doc.getElementById("toolSearch");
+        const find = value => { search.value = value; search.dispatchEvent(new win.Event("input", { bubbles: true })); };
+        const checks = [];
+        for (const width of [390, 1280]) for (const theme of ["light", "dark"]) {
+            frame.width = String(width);
+            doc.body.classList.toggle("dark-mode", theme === "dark");
+            await settle();
+            const context = `${width}px ${theme}`;
+            assert(win.innerWidth === width, `${context}: actual viewport width`);
+            assert(doc.documentElement.scrollWidth <= width, `${context}: home overflow`);
+            for (const tool of tools) {
+                // At 1280px the previous tool is still open: switching must replace it.
+                const name = `${context} ${tool.querySelector("strong").textContent}`;
+                tool.click(); await settle();
+                assert(dialogs().length === 1, `${name}: exactly one open tool`);
+                const dialog = dialogs()[0], box = dialog.getBoundingClientRect();
+                assert(doc.getElementById(dialog.getAttribute("aria-labelledby")), `${name}: named dialog`);
+                assert(dialog.scrollWidth <= dialog.clientWidth, `${name}: tool overflow`);
+                assert(tool.getAttribute("aria-current") === "true" && doc.querySelectorAll("[aria-current]").length === 1, `${name}: marked in the list`);
+                assert(dialog.getAttribute("aria-modal") === String(width < 1100), `${name}: modal state`);
+                if (width < 1100) {
+                    assert(box.left === 0 && box.width === doc.documentElement.clientWidth, `${name}: fills the screen`);
+                    dialog.querySelector('button[id^="close"]').click(); await settle();
+                    assert(!dialogs().length && !doc.body.classList.contains("tool-open") && doc.activeElement === tool, `${name}: close returns to the list`);
+                } else {
+                    assert(box.left >= doc.getElementById("home").getBoundingClientRect().right, `${name}: must not cover the list`);
+                }
+            }
+            if (dialogs().length) { dialogs()[0].querySelector('button[id^="close"]').click(); await settle(); }
+            assert(!dialogs().length && !doc.querySelector("[aria-current]"), `${context}: closed state`);
+            find("stemi"); assert(visible().length === 1 && visible()[0].textContent.includes("ACS"), `${context}: keyword search`);
+            find("zzz"); assert(!visible().length && !doc.getElementById("noResults").hidden, `${context}: no results`);
+            doc.getElementById("clearSearch").click();
+            assert(visible().length === tools.length && doc.getElementById("noResults").hidden, `${context}: cleared search`);
+            checks.push({ width, theme, tools: tools.length });
+        }
+        document.getElementById("verification").textContent = JSON.stringify({ status: "PASS", checks });
+    } catch (error) {
+        document.getElementById("verification").textContent = JSON.stringify({ status: "FAIL", message: error.message });
+    }
+});
+</script>
+</body>
+</html>

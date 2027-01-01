@@ -25,7 +25,7 @@ function openTrauma() {
                 <div class="trauma-header">
 
                     <div>
-                        <h2 id="traumaTitle">🩸 Adult Major Trauma</h2>
+                        <h2 id="traumaTitle">Adult Major Trauma</h2>
                         <p>ABCDE Quick Reference</p>
                     </div>
 
