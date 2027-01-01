@@ -1,6 +1,8 @@
 # ABG interpretation safety specification
 
-**Status: PROPOSED — unresolved clinical policies are PENDING.**
+**Status: PROPOSED — unresolved clinical policies are PENDING.** The separate
+bicarbonate sources and the serum total CO₂ input range were decided on 2027-01-01;
+see section 7. Sections 2–5 keep describing the original baseline.
 
 Evidence baseline: `2b41cc3ba169fe9a7efcafc7c21f12531bfc4fec` (`2b41cc3`).
 This is a documentation-only specification for review. It records existing
@@ -258,9 +260,9 @@ These requirements do not authorize implementing an unresolved policy.
 | AC13 | Run every existing/new automated suite, syntax/structural checks and browser harness; report failures and unchanged coverage; passing tests is not clinical validation |
 | AC14 | Document residual risks and numerical limitations, obtain recorded clinical review and separate release authorization; do not mark unresolved decisions approved through software test success |
 
-## 6. Decision checklist — all unresolved policies PENDING
+## 6. Decision checklist — unresolved policies PENDING
 
-No approver or approval date is assigned. Review roles below identify proposed
+No approver or approval date is assigned unless a row records one. Review roles below identify proposed
 ownership, not approvals. Clinical scope changes require a separate implementation
 request after decisions are recorded.
 
@@ -273,17 +275,49 @@ request after decisions are recorded.
 | D05 | Metabolic alkalosis compensation method and context | Clinical owner | PENDING | — |
 | D06 | Acute/chronic respiratory acidosis assessment and unavailable history | Clinical owner, respiratory/critical care | PENDING | — |
 | D07 | Acute/chronic respiratory alkalosis assessment and unavailable history | Clinical owner, respiratory/critical care | PENDING | — |
-| D08 | Bicarbonate source, sample timing and consistency equation assumptions | Clinical owner, laboratory | PENDING | — |
+| D08 | Bicarbonate source, sample timing and consistency equation assumptions | Clinical owner, laboratory | PARTLY DECIDED: separate sources (section 7); timing and equation PENDING | Dr. Shaheen Ahmed / 2027-01-01 / PR #10 |
 | D09 | Consistency discrepancy measure, tolerance and failure workflow | Clinical owner, laboratory, engineering | PENDING | — |
-| D10 | Gap reference interval, units, bicarbonate source and extreme/negative handling | Clinical owner, laboratory | PENDING | — |
+| D10 | Gap reference interval, units, bicarbonate source and extreme/negative handling | Clinical owner, laboratory | PARTLY DECIDED: serum total CO₂ is the source (section 7); the rest PENDING | Dr. Shaheen Ahmed / 2027-01-01 / PR #10 |
 | D11 | Albumin correction, units/reference and missing-albumin behavior | Clinical owner, laboratory | PENDING | — |
 | D12 | Delta method, prerequisites, interpretation and numerical domain | Clinical owner, laboratory, engineering | PENDING | — |
 | D13 | Mandatory versus optional PaO₂ and partial-result policy | Clinical owner, respiratory/critical care | PENDING | — |
-| D14 | Oxygen/sample metadata, supported ranges and future oxygenation scope | Clinical owner, respiratory/critical care, laboratory | PENDING | — |
+| D14 | Oxygen/sample metadata, supported ranges and future oxygenation scope | Clinical owner, respiratory/critical care, laboratory | PARTLY DECIDED: serum total CO₂ range 1–60 mmol/L (section 7); the rest PENDING | Dr. Shaheen Ahmed / 2027-01-01 / PR #10 |
 | D15 | Winter interval wording and readability without boundary contradiction | Clinical owner, engineering, accessibility review | PENDING | — |
 | D16 | Any decimal arithmetic/threshold policy change, separately scoped | Clinical owner, laboratory, engineering | PENDING | — |
 | D17 | Approved reference versions, independent clinical fixtures and residual-risk assessment | Clinical owner, laboratory, engineering | PENDING | — |
 | D18 | Authorization for later implementation and subsequent release | Clinical owner, release reviewer | PENDING | — |
 
-Current outcome: **PENDING — no clinical interpretation policy is approved by
-this document; production and existing tests remain unchanged.**
+Current outcome: **PENDING, except the parts of D08, D10 and D14 recorded in
+section 7.** Passing tests are not clinical validation.
+
+## 7. Decision record — serum total CO₂ (2027-01-01)
+
+Decided by the author, Dr. Shaheen Ahmed, for PR #10:
+
+| Item | Before | After |
+| --- | --- | --- |
+| Anion gap | Na⁺ − (Cl⁻ + the single HCO₃⁻ field) | Na⁺ − (Cl⁻ + serum total CO₂) |
+| Blood gas interpretation and Winter | The single HCO₃⁻ field | Actual HCO₃⁻ from the blood gas report; formulas and thresholds unchanged |
+| Blank Na⁺, Cl⁻ or total CO₂ | Nothing calculated | Blood gas results shown; anion gap marked unavailable |
+| Serum total CO₂ accepted range | No field | 1–60 mmol/L, inclusive |
+| Result reported as “less than” a value | No guidance | Note that entering the limit gives a minimum and the true gap may be higher |
+
+The range is a plausibility check, not a reference interval or an analyser limit.
+It does not detect a mistyped but plausible value. It contains these direct
+measuring ranges, and matches the existing HCO₃⁻ field:
+
+| Assay | Direct measuring range (mmol/L) | Source |
+| --- | --- | --- |
+| Roche CO2-L, cobas c 501 | 2–50 | [Laboratory procedure based on the Roche method sheet](https://ltac.medtraining.org/ltac/docs/custom/183/47622_CO2%20Procedure.pdf) |
+| Abbott Alinity c Carbon Dioxide | 5–50; higher results can be diluted | [Reagent kit insert G71143R04, third-party copy](https://www.scribd.com/document/693810309/09-Carbon-Dioxide-G71143R04) |
+| Siemens Atellica CH CO2_c | 10–40 | [Siemens instructions for use](https://doclib.siemens-healthineers.com/rest/v1/view?document-id=970017) |
+
+Why the sources are separate: in 1820 paired samples, measured total CO₂ and
+calculated HCO₃⁻ differed by a mean of 0.87 mmol/L, with limits of agreement of
+−1.92 to 3.67 ([Malaysian Journal of Pathology, 2010](https://search.bvsalud.org/gim/resource/en/wpr-630285)).
+Differences of 10–15 mmol/L are also described
+([acutecaretesting.org, 2012](https://acutecaretesting.org/en/journal-scans/discordance-between-measured-and-calculated-bicarbonate-a-case-study)).
+
+Still open: the local laboratory's own measuring range has not been confirmed.
+No discrepancy warning between the two values, albumin correction or gap reference
+interval is added.

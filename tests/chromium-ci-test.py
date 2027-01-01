@@ -52,7 +52,7 @@ def validate(result, kind, width=None):
     if kind in ("fixtures", "safety"):
         if result.get("viewport", [None])[0] != width:
             raise ValueError("Wrong actual viewport")
-        expected = {"exampleTransitions": 18, "primaryBoundaries": 30, "numericalDisplayCases": 7} if kind == "fixtures" else {"transitions": 12, "winterCases": 7}
+        expected = {"exampleTransitions": 18, "primaryBoundaries": 30, "numericalDisplayCases": 7} if kind == "fixtures" else {"transitions": 14, "winterCases": 7}
         if any(result.get(key) != value for key, value in expected.items()):
             raise ValueError(f"Incomplete {kind} coverage")
     else:

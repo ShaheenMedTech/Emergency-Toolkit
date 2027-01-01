@@ -9,8 +9,8 @@
 <script src="../js/calculators/acid-base.js"></script>
 <script>
 // Real-DOM lifecycle verification; no clinical algorithms or expectations added.
-const baseline = { abgPH: "7.30", abgPCO2: "30", abgHCO3: "15", abgPaO2: "80", abgNa: "140", abgCl: "110" };
-const changes = { abgPH: "7.50", abgPCO2: "60", abgHCO3: "18", abgPaO2: "90", abgNa: "142", abgCl: "108" };
+const baseline = { abgPH: "7.30", abgPCO2: "30", abgHCO3: "15", abgPaO2: "80", abgNa: "140", abgCl: "110", abgTotalCO2: "22" };
+const changes = { abgPH: "7.50", abgPCO2: "60", abgHCO3: "18", abgPaO2: "90", abgNa: "142", abgCl: "108", abgTotalCO2: "24" };
 const outputs = ["abgAG", "abgPrimary", "abgCompensation", "abgOxygen"];
 const alerts = [];
 window.alert = message => alerts.push(message);
@@ -23,6 +23,14 @@ const cleared = () => assert(result().every(value => value === "—"), "All resu
 const populated = () => assert(result().every(value => value && value !== "—"), "All results must be populated");
 const calculate = () => get("calculateABG").click();
 const dispatch = (id, event) => get(id).dispatchEvent(new Event(event, { bubbles: true }));
+const chemistryIds = ["abgNa", "abgCl", "abgTotalCO2"];
+const checkBlank = (id, previous) => {
+    if (chemistryIds.includes(id)) {
+        assert(result()[0].startsWith("Unavailable"), "Blank chemistry must withhold the gap");
+        assert(JSON.stringify(result().slice(1)) === JSON.stringify(previous.slice(1)), "Blank chemistry must keep blood gas results");
+        assert(alerts.length === 0, "Blank chemistry must not alert");
+    } else { cleared(); assert(alerts.length === 1, "Invalid recalculation must validate once"); }
+};
 try {
     openABGCalculator();
     let transitions = 0;
@@ -36,16 +44,17 @@ try {
         assert(alerts.length === 0, "Edit must not validate or calculate");
         calculate(); populated(); assert(JSON.stringify(result()) !== previous, "Recalculation must reflect the edit");
         const updated = JSON.stringify(result());
-        get(id).value = ""; dispatch(id, event); cleared(); calculate(); cleared();
-        assert(alerts.length === 1, "Invalid recalculation must validate once");
+        get(id).value = ""; dispatch(id, event); cleared(); calculate();
+        checkBlank(id, JSON.parse(updated));
         get(id).value = changed; dispatch(id, event); cleared();
-        assert(alerts.length === 1, "Correction must not calculate");
+        assert(alerts.length === (chemistryIds.includes(id) ? 0 : 1), "Correction must not calculate");
         calculate(); assert(JSON.stringify(result()) === updated, "Corrected recalculation must recover");
         transitions++;
     }
     for (const id of Object.keys(baseline)) {
         alerts.length = 0; set(baseline); calculate(); populated();
-        get(id).value = ""; calculate(); cleared(); assert(alerts.length === 1, "Invalid calculation must clear without edit events");
+        const previous = result();
+        get(id).value = ""; calculate(); checkBlank(id, previous);
     }
     set(baseline); calculate(); get("resetABG").click(); cleared();
     assert(inputValues().every(value => value === ""), "Reset must empty inputs");
@@ -90,7 +99,7 @@ try {
     assert(get("abgCompensation").textContent.endsWith("interval 28.65–32.65 mmHg (inclusive)"), "Reopened Winter calculation must recover");
     get("closeABG").click();
     get("verification").textContent = JSON.stringify({ status: "PASS", viewport: [innerWidth, innerHeight], transitions,
-        winterCases, checks: "All six inputs, both events, preserved values, explicit recalculation, invalid recovery, reset, reopen and fractional Winter intervals" });
+        winterCases, checks: "All seven inputs, both events, preserved values, explicit recalculation, invalid recovery, reset, reopen and fractional Winter intervals" });
 } catch (error) {
     get("verification").textContent = JSON.stringify({ status: "FAIL", message: error.message, stack: error.stack });
 }

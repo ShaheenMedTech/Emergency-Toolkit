@@ -49,7 +49,7 @@ try {
     }
     for (const row of fixtures.primaryBoundaries) {
         alerts.length = 0;
-        set([...row.slice(0, 3), "80", "140", "105"], "input"); calculate();
+        set([...row.slice(0, 3), "80", "140", "105", row[2]], "input"); calculate();
         assert(alerts.length === 0, "Accepted synthetic baseline inputs");
         assert(get("abgPrimary").textContent === row[3], "Synthetic primary boundary BASELINE ONLY");
     }
@@ -64,8 +64,8 @@ try {
         ["220", "40", "1", "179.0"],
         ["80", "180", "60", "-160.0"]
     ];
-    for (const [na, cl, hco3, display] of numericalDisplays) {
-        alerts.length = 0; set(["7.4", "40", hco3, "80", na, cl], "input"); calculate();
+    for (const [na, cl, totalCO2, display] of numericalDisplays) {
+        alerts.length = 0; set(["7.4", "40", "24", "80", na, cl, totalCO2], "input"); calculate();
         assert(alerts.length === 0 && get("abgAG").textContent === display, "Current binary display snapshot ONLY");
     }
     set(fixtures.examples[6].inputs); calculate(); get("resetABG").click(); cleared();

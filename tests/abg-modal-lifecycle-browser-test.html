@@ -44,11 +44,11 @@ frame.addEventListener("load", () => {
             assert(win.innerWidth === width, "Actual viewport width");
             for (let cycle = 0; cycle < 10; cycle++) {
                 opener.focus(); win.openABGCalculator();
-                assert(total() === 16 && count(doc) === 1, "Exactly one set of listeners on opening");
+                assert(total() === 18 && count(doc) === 1, "Exactly one set of listeners on opening");
                 const oldModal = doc.getElementById("abgModal");
                 const oldReset = doc.getElementById("resetABG");
                 doc.getElementById("abgPH").focus(); win.openABGCalculator();
-                assert(total() === 16 && count(doc) === 1, "No duplicate listeners after replacement");
+                assert(total() === 18 && count(doc) === 1, "No duplicate listeners after replacement");
                 for (const target of registry.keys()) if (target instanceof win.Node && oldModal.contains(target)) assert(count(target) === 0, "Every replaced-modal listener removed");
                 populate(); oldReset.click();
                 assert(doc.getElementById("abgCompensation").textContent === fixture.compensation, "Detached reset cannot clear live results");

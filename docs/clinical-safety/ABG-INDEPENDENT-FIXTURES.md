@@ -7,6 +7,11 @@ Specification: [ABG interpretation safety specification](ABG-INTERPRETATION-SAFE
 No production code, formula, threshold, clinical text or existing test is changed.
 No PENDING decision becomes approved by adding or passing these tests.
 
+**Update, 2027-01-01 (PR #10):** the anion gap now uses a separate serum total CO₂
+input. The fixtures repeat the HCO₃⁻ value there, so every expected gap is unchanged.
+See section 7 of the specification for D08, D10 and D14, which are now partly decided.
+The text below describes the original baseline.
+
 ## Evidence files and independence
 
 - [Fixture data](../../tests/fixtures/abg-baseline-fixtures.js) explicitly transcribes

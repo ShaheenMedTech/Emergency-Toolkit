@@ -66,7 +66,8 @@ function calculateWithPaO2(pO2) {
         abgHCO3: "15",
         abgPaO2: String(pO2),
         abgNa: "140",
-        abgCl: "110"
+        abgCl: "110",
+        abgTotalCO2: "15"
     });
 
     test.context.calculateABG();
@@ -107,7 +108,8 @@ for (const pO2 of ["", 0, 501]) {
         abgHCO3: "15",
         abgPaO2: String(pO2),
         abgNa: "140",
-        abgCl: "110"
+        abgCl: "110",
+        abgTotalCO2: "15"
     });
 
     test.context.calculateABG();
@@ -118,7 +120,7 @@ for (const pO2 of ["", 0, 501]) {
 
 for (const [id, outOfRange] of [
     ["abgPH", "8.1"], ["abgPCO2", "151"], ["abgHCO3", "61"],
-    ["abgPaO2", "501"], ["abgNa", "221"], ["abgCl", "181"]
+    ["abgPaO2", "501"], ["abgNa", "221"], ["abgCl", "181"], ["abgTotalCO2", "61"]
 ]) {
     for (const invalidValue of ["", outOfRange, "NaN"]) {
         const { context, elements, alerts } = calculateWithPaO2(80);
@@ -128,6 +130,16 @@ for (const [id, outOfRange] of [
         const original = elements.get(id).value;
         elements.get(id).value = invalidValue;
         context.calculateABG();
+        if (invalidValue === "" && ["abgNa", "abgCl", "abgTotalCO2"].includes(id)) {
+            // Blank chemistry withholds only the gap; typed errors still clear everything.
+            assert.equal(alerts.length, 0);
+            assert.match(elements.get("abgAG").textContent, /^Unavailable/);
+            assert.deepEqual(outputIds.slice(1).map(outputId => elements.get(outputId).textContent), previous.slice(1));
+            elements.get(id).value = original;
+            context.calculateABG();
+            assert.deepEqual(outputIds.map(outputId => elements.get(outputId).textContent), previous);
+            continue;
+        }
         assert.equal(alerts.length, 1);
         for (const outputId of outputIds) {
             assert.equal(elements.get(outputId).textContent, "—", `${id}: ${outputId}`);

@@ -33,7 +33,7 @@ const equalRational = ([a, b], [c, d]) => a * d === c * b;
 const asNumber = ([a, b]) => Number(a) / Number(b);
 function gapReference(inputs) {
     // Charge difference evaluated exactly with rational arithmetic.
-    return add(add(decimal(inputs[4]), scale(decimal(inputs[5]), -1n)), scale(decimal(inputs[2]), -1n));
+    return add(add(decimal(inputs[4]), scale(decimal(inputs[5]), -1n)), scale(decimal(inputs[6]), -1n));
 }
 function winterReference(hco3) {
     // Solve the independent linear endpoint equations 2L=3H+12, 2U=3H+20.
@@ -52,8 +52,8 @@ const gapDisplays = {
 };
 function checkGap(inputs) {
     assert.equal(rawGaps.length, 1, "Observe exactly one raw gap before formatting");
-    assertRawGap(rawGaps[0], gapReference(inputs), [inputs[4], inputs[5], inputs[2]]);
-    const snapshot = gapDisplays[[inputs[4], inputs[5], inputs[2]].join("/")];
+    assertRawGap(rawGaps[0], gapReference(inputs), [inputs[4], inputs[5], inputs[6]]);
+    const snapshot = gapDisplays[[inputs[4], inputs[5], inputs[6]].join("/")];
     assert.notEqual(snapshot, undefined, "Explicit current-display snapshot required");
     assert.equal(get("abgAG").textContent, snapshot, "BASELINE DISPLAY ONLY — not clinical rounding approval");
 }
@@ -92,7 +92,7 @@ for (const fixture of fixtures.examples) {
 }
 
 for (const row of fixtures.primaryBoundaries) {
-    const inputs = [...row.slice(0, 3), "80", "140", "105"];
+    const inputs = [...row.slice(0, 3), "80", "140", "105", row[2]];
     calculate(inputs); assert.equal(alerts.length, 0); checkGap(inputs);
     assert.equal(get("abgPrimary").textContent, row[3], "Synthetic primary boundary snapshot; NOT clinical approval");
 }
@@ -109,7 +109,7 @@ for (const reference of fixtures.winterReferences) {
         [asNumber(add(upper, [-1n, 1000000n])), "Appropriate respiratory compensation."],
         [asNumber(add(upper, [1n, 1000000n])), "Additional respiratory acidosis."]
     ]) {
-        const inputs = ["7.29", String(pco2), reference.hco3, "80", "140", "105"];
+        const inputs = ["7.29", String(pco2), reference.hco3, "80", "140", "105", reference.hco3];
         calculate(inputs); checkWinterMath(reference.hco3); checkGap(inputs);
         assert.ok(get("abgCompensation").textContent.startsWith(prefix)); winterCases++;
     }
@@ -127,7 +127,7 @@ calculate(e6.inputs); assert.equal(alerts.length, 0);
 assert.equal(get("abgPrimary").textContent, e6.primary, "Document accepted inconsistency; do not approve the diagnosis");
 
 // Mandatory oxygen data remains baseline behavior, including upper software bound.
-calculate([...fixtures.examples[0].inputs.slice(0, 3), "501", "140", "100"]);
+calculate([...fixtures.examples[0].inputs.slice(0, 3), "501", "140", "100", fixtures.examples[0].inputs[6]]);
 assert.deepEqual(alerts, ["PaO₂ must be between 1 and 500."]);
 for (const id of outputs) assert.equal(get(id).textContent, "—");
 console.log(`PASS — E1–E9 baseline fixtures, ${fixtures.primaryBoundaries.length} primary boundaries, ${winterCases} independent Winter checks, exact gap arithmetic and oxygenation safety; clinical decisions remain PENDING`);

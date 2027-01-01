@@ -829,6 +829,21 @@ footer span {
     font-weight: 400;
 }
 
+.abg-help {
+    margin: 0 0 14px;
+
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.abg-help-section {
+    margin-top: 24px;
+}
+
+.abg-field .abg-help {
+    margin: 7px 0 0;
+}
+
 .abg-field input {
     width: 100%;
 
