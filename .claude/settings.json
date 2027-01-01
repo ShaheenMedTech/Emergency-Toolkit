@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "ask": ["Edit(/js/calculators/**)", "Edit(/js/algorithms/**)"]
+  },
+  "hooks": {
+    "PostToolUse": [{
+      "matcher": "Edit|Write",
+      "hooks": [{
+        "type": "command",
+        "command": "cd \"$CLAUDE_PROJECT_DIR\" && { python3 tests/smoke-test.py || exit 2; for t in tests/*-test.js; do node \"$t\" || exit 2; done; } >&2"
+      }]
+    }]
+  }
+}
