@@ -30,6 +30,7 @@ frame.addEventListener("load", async () => {
                 // At 1280px the previous tool is still open: switching must replace it.
                 const name = `${context} ${tool.querySelector("strong").textContent}`;
                 tool.click(); await settle();
+                assert(win.getComputedStyle(tool.querySelector("small")).display !== "none", `${name}: description stays available to screen readers`);
                 assert(dialogs().length === 1, `${name}: exactly one open tool`);
                 const dialog = dialogs()[0], box = dialog.getBoundingClientRect();
                 assert(doc.getElementById(dialog.getAttribute("aria-labelledby")), `${name}: named dialog`);

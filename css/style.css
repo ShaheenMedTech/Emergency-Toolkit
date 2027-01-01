@@ -314,8 +314,7 @@ body.dark-mode .icon-moon {
     white-space: nowrap;
 }
 
-.group-quick .tool,
-.group-others .tool {
+.tool {
     position: relative;
 }
 
@@ -452,7 +451,12 @@ footer {
     }
 
     .group-critical .tool:not(.tool-lead) small {
-        display: none;
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
     }
 
     .group-critical .tool-lead {
@@ -5746,7 +5750,15 @@ body.dark-mode [role="dialog"] :is([class$="-calculate"], .calculate-button) {
         font-size: 1.1875rem;
     }
 
-    body.tool-open .group-critical .tool:not(.tool-lead) small,
+    body.tool-open .group-critical .tool:not(.tool-lead) small {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
     body.tool-open .tool-lead svg {
         display: none;
     }
